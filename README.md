@@ -10,7 +10,7 @@ worktrees) → verify (quality gate) → commit/PR.
 
 ## Prerequisites
 
-- [uv](https://docs.astral.sh/uv/) 0.13.8+ (manages CPython 3.15, dependencies, lockfile)
+- [uv](https://docs.astral.sh/uv/) 0.13.8+ (manages CPython 3.13, dependencies, lockfile)
 - `just` (task runner)
 - Optional, for the sandbox workflow: `sbx` CLI (Docker Sandboxes, signed in) + Docker,
   `/dev/kvm` access, and a host SSH agent. See the companion
@@ -20,7 +20,7 @@ worktrees) → verify (quality gate) → commit/PR.
 
 ```bash
 cp .env.example .env   # set INEGI_API_KEY
-uv sync                # install CPython 3.15 + dependencies
+uv sync                # install CPython 3.13 + dependencies
 uv run denue-elt       # placeholder entrypoint
 just check             # ruff check, ruff format --check, ty check, pytest
 ```
