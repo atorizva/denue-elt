@@ -1,13 +1,13 @@
 [project]
-name = "agent-driven-py-project"
-version = "0.1.0"
-description = "Agent-driven Python project developed by an OpenCode agent inside a Docker Sandbox (SBX)"
+name = "denue-elt"
+version = "0.2.0"
+description = "ELT pipeline for INEGI's DENUE economic units directory, loading to DuckDB with dlt and modeling it with a Kimball star schema"
 readme = "README.md"
 requires-python = ">=3.15"
-dependencies = []
+dependencies = ["dlt[duckdb]>=1.0", "duckdb>=1.0"]
 
 [project.scripts]
-agent-driven-py = "agent_driven_py_project:main"
+denue-elt = "denue_elt:main"
 
 [dependency-groups]
 dev = [
@@ -19,6 +19,12 @@ dev = [
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14"]
 build-backend = "uv_build"
+
+[tool.uv]
+# dlt's `duckdb` extra caps duckdb at <2, but duckdb 1.x has no wheel for
+# CPython 3.15. duckdb 2.x is ABI3 and works with dlt's DuckDB destination, so
+# override the cap until dlt widens it.
+override-dependencies = ["duckdb>=2.0.1"]
 
 [tool.ruff]
 line-length = 100
