@@ -30,6 +30,12 @@ test:
 # Full quality gate
 check: lint format-check typecheck test
 
+# --- DENUE ELT ---
+
+# Extract all Querétaro DENUE records into data/denue.duckdb (bronze, append-only).
+extract:
+    uv run python -m denue_elt.load.pipeline
+
 # --- Git hooks ---
 
 # Enable the versioned hooks in .githooks/ (run once per clone).
