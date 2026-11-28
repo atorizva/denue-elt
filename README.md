@@ -1,7 +1,11 @@
-# agent-driven-py-project
+# DENUE ELT
 
-A Python project developed by an OpenCode agent running inside a Docker Sandbox (SBX). The
-agent works through a full learning loop: plan (planner) → implement (worker subagents in Git
+ELT pipeline for the [DENUE](https://www.inegi.org.mx/programas/denue/) economic units directory
+from INEGI. It extracts the directory with `dlt`, loads it to DuckDB (local first, MotherDuck
+later), and transforms it into a Kimball dimensional model for exploratory analysis.
+
+The project is developed by an OpenCode agent running inside a Docker Sandbox (SBX). The agent
+works through a full learning loop: plan (planner) → implement (worker subagents in Git
 worktrees) → verify (quality gate) → commit/PR.
 
 ## Prerequisites
@@ -15,8 +19,10 @@ worktrees) → verify (quality gate) → commit/PR.
 ## Getting started
 
 ```bash
-uv sync          # install CPython 3.15 + dev dependencies
-just check       # ruff check, ruff format --check, ty check, pytest
+cp .env.example .env   # set INEGI_API_KEY
+uv sync                # install CPython 3.15 + dependencies
+uv run denue-elt       # placeholder entrypoint
+just check             # ruff check, ruff format --check, ty check, pytest
 ```
 
 ## Git hooks
@@ -55,7 +61,7 @@ just sandbox-delete  # tear the sandbox down
 `sandbox-run` is create-or-reattach — the first invocation builds the sandbox, later ones re-attach
 to the same agent (never a second instance). The image is pinned to a version tag
 (`SBX_IMAGE=ghcr.io/atorizva/opencode-sbx-sandbox:v1.1.0`) and the sandbox name is fixed
-(`SBX_NAME=agent-driven-py-project`); both are overridable via env vars.
+(`SBX_NAME=denue-elt`); both are overridable via env vars.
 
 Credentials (OpenCode API key, optional GitHub token) are stored once on the host with `sbx secret`
 and proxied into the sandbox — never written to the repo or the sandbox filesystem. One-time host
@@ -64,7 +70,7 @@ setup (KVM, SSH agent, `sbx` sign-in) is covered by `just doctor` in the sandbox
 ## Structure
 
 ```
-src/agent_driven_py_project/   package
+src/denue_elt/                 package
 tests/                         tests
 .opencode/                     OpenCode config + planner/worker agents
 .githooks/                     versioned git hooks (enable with `just hooks`)

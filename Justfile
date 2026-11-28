@@ -2,7 +2,7 @@ set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 
 # --- Docker Sandbox (SBX) integration ---
 SBX_IMAGE := env_var_or_default("SBX_IMAGE", "ghcr.io/atorizva/opencode-sbx-sandbox:v1.1.0")
-SBX_NAME := env_var_or_default("SBX_NAME", "agent-driven-py-project")
+SBX_NAME := env_var_or_default("SBX_NAME", "denue-elt")
 
 default:
     @just --list
