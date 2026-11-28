@@ -17,3 +17,7 @@ __pycache__/
 *.duckdb
 *.duckdb.wal
 data/
+
+# dlt local secrets and pipeline working directories
+.dlt/secrets.toml
+.dlt/pipelines/

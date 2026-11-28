@@ -24,6 +24,7 @@ def create_pipeline(db_path: str | Path = DEFAULT_DB_PATH) -> dlt.Pipeline:
         pipeline_name=PIPELINE_NAME,
         destination=dlt.destinations.duckdb(credentials=str(path)),
         dataset_name=DATASET_NAME,
+        progress="log",
     )
 
 
