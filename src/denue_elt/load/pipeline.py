@@ -7,13 +7,9 @@ from pathlib import Path
 
 import dlt
 from dlt.pipeline import LoadInfo
+from requests import Session
 
-from denue_elt.extract.source import (
-    PAGE_SIZE,
-    FetchCallable,
-    default_fetch,
-    denue_source,
-)
+from denue_elt.extract.source import PAGE_SIZE, denue_source
 
 PIPELINE_NAME = "denue"
 DATASET_NAME = "bronze"
@@ -34,16 +30,16 @@ def create_pipeline(db_path: str | Path = DEFAULT_DB_PATH) -> dlt.Pipeline:
 def run_extract(
     *,
     db_path: str | Path = DEFAULT_DB_PATH,
-    fetch: FetchCallable = default_fetch,
+    session: Session | None = None,
     page_size: int = PAGE_SIZE,
 ) -> LoadInfo:
     """Run the append-only bronze load and return dlt's load info.
 
-    ``fetch`` is injectable so tests can drive pagination without live
+    ``session`` is injectable so tests can drive pagination without live
     network access.
     """
     pipeline = create_pipeline(db_path)
-    resource = denue_source(fetch=fetch, page_size=page_size)
+    resource = denue_source(session=session, page_size=page_size)
     return pipeline.run(resource)
 
 
