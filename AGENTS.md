@@ -1,4 +1,4 @@
-# Agent instructions — agent-driven-py-project
+# Agent instructions — denue-elt
 
 ## Workflow
 
