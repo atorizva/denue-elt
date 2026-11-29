@@ -9,11 +9,11 @@ import dlt
 from dlt.pipeline import LoadInfo
 from requests import Session
 
+from denue_elt.config import DEFAULT_DB_PATH
 from denue_elt.extract.source import PAGE_SIZE, denue_source
 
 PIPELINE_NAME = "denue"
 DATASET_NAME = "bronze"
-DEFAULT_DB_PATH = Path("data") / "denue.duckdb"
 
 
 def create_pipeline(db_path: str | Path = DEFAULT_DB_PATH) -> dlt.Pipeline:

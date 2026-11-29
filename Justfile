@@ -36,6 +36,13 @@ check: lint format-check typecheck test
 extract:
     uv run python -m denue_elt.load.pipeline
 
+# Build silver -> gold -> mart from bronze in data/denue.duckdb.
+transform:
+    uv run python -m denue_elt.transform.runner
+
+# Full pipeline: extract bronze, then transform silver -> gold -> mart.
+run: extract transform
+
 # --- Git hooks ---
 
 # Enable the versioned hooks in .githooks/ (run once per clone).

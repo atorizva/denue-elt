@@ -25,6 +25,43 @@ uv run denue-elt       # placeholder entrypoint
 just check             # ruff check, ruff format --check, ty check, pytest
 ```
 
+## Pipeline
+
+The pipeline follows the medallion architecture described in
+[ADR-0002](docs/adr/0002-medallion-kimball.md) and loads with `dlt` as decided in
+[ADR-0003](docs/adr/0003-dlt-duckdb-motherduck.md). Domain terms (unidad económica, CLEE,
+SCIAN, AGEB, …) are defined in [GLOSSARY.md](GLOSSARY.md).
+
+### Prerequisites
+
+- An INEGI DENUE API token in `INEGI_API_KEY` (`cp .env.example .env`, then export it or set
+  it in your shell).
+- Dependencies installed with `uv sync`.
+
+### Recipes
+
+```bash
+just extract    # INEGI API -> data/denue.duckdb (bronze, append-only)
+just transform  # SQL transforms: silver -> gold -> mart
+just run        # extract then transform
+```
+
+The Python entrypoints both accept `--db-path` to target another DuckDB file, e.g.
+`uv run python -m denue_elt.transform.runner --db-path data/denue.duckdb`.
+
+### Layers
+
+| Layer | Object | Description |
+| ----- | ------ | ----------- |
+| Bronze | `bronze.denue` | Raw `dlt` landing table: every API record of every load, append-only. |
+| Silver | `silver.unidades_economicas` | Canonical, typed, deduplicated economic units (latest load per `id`). |
+| Gold | `gold.fact_unidades_economicas` + `dim_actividad`, `dim_ubicacion`, `dim_estrato` | Kimball star schema. |
+| Mart | `mart.cobertura_geografica`, `mart.distribucion_actividad`, `mart.tamano_estrato` | Consumption views over the star. |
+
+SQL files run in layer order — silver, then gold, then mart — because each layer depends on
+the previous one; files within a layer run in filename order. The runner stops at the first
+failing file and reports its name.
+
 ## Git hooks
 
 `.githooks/prepare-commit-msg` appends the OpenCode co-author + model trailer to every commit.
